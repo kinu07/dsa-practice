@@ -1,0 +1,98 @@
+Inner Loop Code
+for (int j = i; j < i + k; j++) {
+    currentSum += nums[j];
+}
+
+🧠 What this loop is ACTUALLY doing
+
+It is not creating a new array.
+
+It is:
+👉 visiting k consecutive elements
+👉 adding them one by one
+
+That’s it.
+
+🧪 Example Setup
+nums = {2, 1, 5, 1, 3, 2}
+k = 3
+
+🔍 Case 1: i = 0 (First subarray)
+Inner loop values
+j	nums[j]	currentSum
+0	2	0 + 2 = 2
+1	1	2 + 1 = 3
+2	5	3 + 5 = 8
+Meaning:
+nums[0] + nums[1] + nums[2]
+= 2 + 1 + 5
+= 8
+
+
+📌 This represents subarray [2, 1, 5]
+
+🔍 Case 2: i = 1 (Second subarray)
+Inner loop values
+j	nums[j]	currentSum
+1	1	0 + 1 = 1
+2	5	1 + 5 = 6
+3	1	6 + 1 = 7
+
+📌 Subarray [1, 5, 1]
+
+🔍 Case 3: i = 2 (Third subarray)
+j	nums[j]	currentSum
+2	5	0 + 5 = 5
+3	1	5 + 1 = 6
+4	3	6 + 3 = 9
+
+📌 Subarray [5, 1, 3]
+
+🔍 Case 4: i = 3 (Fourth subarray)
+j	nums[j]	currentSum
+3	1	0 + 1 = 1
+4	3	1 + 3 = 4
+5	2	4 + 2 = 6
+
+📌 Subarray [1, 3, 2]
+
+🟡 KEY INSIGHT (MOST IMPORTANT)
+
+The array already exists.
+
+We are not creating subarrays like:
+
+int[] sub = { ... }
+
+
+We are just:
+👉 choosing indexes
+👉 reading values
+👉 adding them
+
+🔁 Where comparison happens
+
+After inner loop finishes:
+
+maxSum = Math.max(maxSum, currentSum);
+
+
+So:
+
+Inner loop → calculates sum
+
+Outer loop → moves start index
+
+Math.max → compares sums
+
+🧠 One-line mental model (Remember this)
+
+“Fix the start index, walk k steps forward, add values.”
+
+🎯 If interviewer asks:
+
+“How are you forming subarrays?”
+
+Say:
+
+“I don’t create new arrays. I just iterate k elements from the current index and calculate the sum.”
